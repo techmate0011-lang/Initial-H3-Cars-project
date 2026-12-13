@@ -101,6 +101,11 @@ app.post('/api/admin/login', (req, res) => {
 });
 
 // --- PUBLIC ROUTES ---
+
+app.get('/', (req, res) => {
+  res.json({ status: 'success', message: 'H3 Cars Backend is running!' });
+});
+
 app.get('/api/data', (req, res) => {
   res.json({ rentalCars, secondHandCars });
 });
