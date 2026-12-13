@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", system-ui, sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+  --color-brand: #8cc63f;
+  --color-ink: #050505;
+  --color-panel: #0b0e08;
+  --color-line: #232a1b;
+  --color-redline: #ff2d2d;
+  --color-warn: #ffb020;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: #050505;
+  color: #fff;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+/* ---------- Logo-style type ---------- */
+/* Matches the "H3 CAR'S" wordmark: bold, italic, chamfered letterforms */
+.font-racing {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-shadow: 2px 2px 0 #000;
+}
+
+/* Matches "A BETTER WAY TO GO": wide-tracked caps */
+.tagline {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+
+/* ---------- Angular (chamfered) shapes, echoing the logo's hexagon ---------- */
+.chamfer {
+  --c: 18px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--c)) 0,
+    100% var(--c),
+    100% 100%,
+    var(--c) 100%,
+    0 calc(100% - var(--c))
+  );
+}
+.chamfer-sm { --c: 10px; }
+.chamfer-lg { --c: 36px; }
+
+/* clip-path hides outlines, so show focus inside the shape */
+a.chamfer-sm:focus-visible,
+button.chamfer-sm:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* ---------- Motion ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* One orchestrated page-load reveal for the hero */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+/* Speedometer ring rotation */
+@keyframes spin-cw { to { transform: rotate(360deg); } }
+@keyframes spin-ccw { to { transform: rotate(-360deg); } }
+.spin-slow {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: spin-cw 60s linear infinite;
+}
+.spin-rev {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: spin-ccw 28s linear infinite;
+}
+
+/* Soft ping on the WhatsApp button */
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+.ping-soft {
+  animation: ping-soft 2.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
